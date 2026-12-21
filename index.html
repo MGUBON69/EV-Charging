@@ -574,13 +574,16 @@
   <script>
     // ==================== 1. ฐานข้อมูลรุ่นรถ MG (ครบตามที่กำหนด) ====================
     const EV_MODELS = [
-      { id: 'mg-urban-std', name: 'MG URBAN Standard (42.8 kWh)', cap: 42.8, maxAC: 6.6, maxDC: 88, range: 320 },
+      { id: 'mg-urban-std', name: 'MG URBAN Standard (42.8 kWh)', cap: 42.8, maxAC: 6.6, maxDC: 82, range: 320 },
       { id: 'mg-urban-max', name: 'MG URBAN Max / Ultra (53.9 kWh)', cap: 53.9, maxAC: 6.6, maxDC: 88, range: 400 },
-      { id: 'mg4-std', name: 'MG4 Standard (51 kWh)', cap: 51.0, maxAC: 6.6, maxDC: 88, range: 425 },
-      { id: 'mg4-lr', name: 'MG4 Long Range (64 kWh)', cap: 64.0, maxAC: 11.0, maxDC: 140, range: 540 },
+      { id: 'mg4-std', name: 'MG4 D (50 kWh)', cap: 50.0, maxAC: 6.6, maxDC: 88, range: 450 },
+      { id: 'mg4-lr', name: 'MG4 XLong Range (62.2 kWh)', cap: 62.2, maxAC: 6.6, maxDC: 140, range: 540 },
       { id: 'mg-s5', name: 'MG S5 EV (64 kWh)', cap: 64.0, maxAC: 6.6, maxDC: 140, range: 550 },
       { id: 'mg-zs', name: 'MG ZS EV (50.3 kWh)', cap: 50.3, maxAC: 7.0, maxDC: 80, range: 403 },
-      { id: 'mg-im6-lr', name: 'MG IM6 Long Range (75 kWh)', cap: 75.0, maxAC: 11.0, maxDC: 153, range: 550 },
+       { id: 'mg-im6-lr', name: 'MG IM6 premium (75 kWh)', cap: 75.0, maxAC: 11.0, maxDC: 153, range: 550 },     
+      { id: 'mg-im6-lr', name: 'MG IM6 Long Range (100 kWh)', cap: 100.0, maxAC: 11.0, maxDC: 396, range: 750 },
+      { id: 'mg-im6-lr', name: 'MG IM6 performance (100 kWh)', cap: 100.0, maxAC: 11.0, maxDC: 396, range: 634 },
+       { id: 'mg-im6-lr', name: 'MG IM5 Long Range (100 kWh)', cap: 100.0, maxAC: 11.0, maxDC: 396, range: 860 },     
       { id: 'mg-maxus7', name: 'MG MAXUS 7 (90 kWh)', cap: 90.0, maxAC: 11.0, maxDC: 120, range: 570 },
       { id: 'mg-maxus9', name: 'MG MAXUS 9 (90 kWh)', cap: 90.0, maxAC: 11.0, maxDC: 120, range: 540 },
       { id: 'custom', name: 'กำหนดสเปกเอง (Custom EV)', cap: 60.0, maxAC: 11.0, maxDC: 120, range: 450 },
