@@ -284,11 +284,13 @@
                 </datalist>
               </div>
               <div>
-                <label class="block text-[11px] text-cyan-800 mb-1">ค่าไฟ (บ./kWh)</label>
-                <input id="acPrice" list="acPricePresets" type="number" step="0.01" min="0" value="2.63" class="w-full rounded-lg bg-white border border-cyan-300 text-[#0F172A] font-semibold text-sm px-2.5 py-1.5 tabular-nums outline-none focus:border-[#06B6D4]" />
+                <!-- ✅ แก้ไข: ช่องค่าไฟ AC เปลี่ยนเป็น "ค่าไฟฐาน" ตามเรท TOU จริง (ยังไม่รวม Ft/VAT) -->
+                <label class="block text-[11px] text-cyan-800 mb-1">ค่าไฟฐาน (บ./kWh)</label>
+                <input id="acPrice" list="acPricePresets" type="number" step="0.0001" min="0" value="2.6369" class="w-full rounded-lg bg-white border border-cyan-300 text-[#0F172A] font-semibold text-sm px-2.5 py-1.5 tabular-nums outline-none focus:border-[#06B6D4]" />
                 <datalist id="acPricePresets">
-                  <option value="2.63">TOU Off-Peak</option>
-                  <option value="4.50">ค่าไฟบ้านปกติ</option>
+                  <option value="2.6369">TOU Off-Peak (ฐาน)</option>
+                  <option value="5.7982">TOU On-Peak (ฐาน)</option>
+                  <option value="4.1584">บ้านปกติ 201–400 หน่วย</option>
                 </datalist>
               </div>
             </div>
@@ -316,6 +318,46 @@
                 <label class="block text-[11px] text-rose-800 mb-1">ค่าไฟ (บ./kWh)</label>
                 <input id="dcPrice" type="number" step="0.1" min="0" value="7.50" class="w-full rounded-lg bg-white border border-rose-300 text-[#0F172A] font-semibold text-sm px-2.5 py-1.5 tabular-nums outline-none focus:border-[#E11D48]" />
               </div>
+            </div>
+          </div>
+
+          <!-- ✅ เพิ่มใหม่: แผงคำนวณค่าไฟ AC ตามเรทมิเตอร์ TOU + Ft ล่าสุด (กฟภ./กฟน.) -->
+          <div id="touPanel" class="mb-4 p-3.5 rounded-xl bg-cyan-50/70 border border-cyan-200 space-y-2.5">
+            <label class="flex items-center justify-between cursor-pointer">
+              <div>
+                <div class="text-xs font-bold text-[#0891B2]">คำนวณค่าไฟ AC แบบ TOU + Ft อัตโนมัติ</div>
+                <div class="text-[10px] text-slate-500">ปิดไว้เพื่อกรอกค่าไฟเอง (พฤติกรรมเดิม)</div>
+              </div>
+              <input id="touMode" type="checkbox" checked class="w-4 h-4 accent-[#06B6D4] rounded cursor-pointer" />
+            </label>
+            <div id="touControls" class="space-y-2.5">
+              <div>
+                <label class="block text-[11px] text-cyan-800 mb-1">ช่วงเวลาชาร์จ (TOU)</label>
+                <select id="touPeriod" class="w-full rounded-lg bg-white border border-cyan-300 text-slate-900 text-sm px-2.5 py-1.5 outline-none focus:border-[#06B6D4]">
+                  <option value="off" selected>Off-Peak 2.6369 บ. (22:00–09:00 + ส.–อา./วันหยุด)</option>
+                  <option value="on">On-Peak 5.7982 บ. (09:00–22:00 จ.–ศ.)</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] text-cyan-800 mb-1">ค่า Ft (บ./kWh)</label>
+                  <input id="ftValue" type="number" step="0.0001" min="-1" max="2" value="0.1623" class="w-full rounded-lg bg-white border border-cyan-300 text-slate-900 text-sm px-2.5 py-1.5 tabular-nums outline-none focus:border-[#06B6D4]" />
+                </div>
+                <label class="flex items-end justify-between pb-1.5 cursor-pointer">
+                  <span class="text-[11px] text-cyan-800 font-medium">รวม VAT 7%</span>
+                  <input id="includeVat" type="checkbox" checked class="w-4 h-4 accent-[#06B6D4] rounded cursor-pointer" />
+                </label>
+              </div>
+              <div class="rounded-lg bg-white border border-cyan-200 px-2.5 py-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] text-slate-500">ราคาสุทธิที่ใช้คำนวณ</span>
+                  <span id="touEffectivePrice" class="text-sm font-bold text-[#0891B2] tabular-nums">2.9951 บ./kWh</span>
+                </div>
+                <div id="touFormula" class="text-[10px] text-slate-400 tabular-nums mt-0.5">(2.6369 + 0.1623) × 1.07</div>
+              </div>
+              <p class="text-[10px] text-slate-500 leading-relaxed">
+                * Ft บ้านอยู่อาศัยล่าสุด = 0.1623 บ./หน่วย (งวด ก.ย.–ธ.ค. 69 และ ม.ค.–เม.ย. 70 ตามมติ กกพ.) • เรท TOU ไม่รวมค่าบริการรายเดือน (ค่าใช้จ่ายคงที่) • วันหยุดชดเชยคิดเป็น On-Peak
+              </p>
             </div>
           </div>
 
@@ -562,6 +604,13 @@
       { id: 'custom', name: 'กำหนดเอง (Custom EV)', cap: 100.0, range: 600, maxAC: 11.0, maxDC: 396 }
     ];
 
+    // ✅ เพิ่มใหม่: เรท TOU บ้านอยู่อาศัย แรงดันต่ำกว่า 22 kV (กฟภ./กฟน. ใช้ชุดเดียวกัน)
+    // อ้างอิงประกาศ กฟภ. (มีผลตั้งแต่บิล ก.ย. 2569 — TOU คงอัตราเดิม) ยังไม่รวม Ft และ VAT
+    const TOU_RATES = { off: 2.6369, on: 5.7982 }; // บาท/หน่วย
+    // ค่า Ft บ้านอยู่อาศัยล่าสุด: งวด ก.ย.–ธ.ค. 2569 และ ม.ค.–เม.ย. 2570 (มติ กกพ. 27 พ.ย. 2569)
+    const FT_LATEST = 0.1623; // บาท/หน่วย
+    const VAT_RATE = 0.07;    // VAT 7%
+
     const els = {
       carModel: document.getElementById('carModel'),
       specCap: document.getElementById('specCap'),
@@ -580,6 +629,14 @@
       acPrice: document.getElementById('acPrice'),
       dcPower: document.getElementById('dcPower'),
       dcPrice: document.getElementById('dcPrice'),
+      // ✅ เพิ่มใหม่: element ของแผง TOU + Ft
+      touMode: document.getElementById('touMode'),
+      touPeriod: document.getElementById('touPeriod'),
+      ftValue: document.getElementById('ftValue'),
+      includeVat: document.getElementById('includeVat'),
+      touControls: document.getElementById('touControls'),
+      touEffectivePrice: document.getElementById('touEffectivePrice'),
+      touFormula: document.getElementById('touFormula'),
       limitByCarSpec: document.getElementById('limitByCarSpec'),
       includeLoss: document.getElementById('includeLoss'),
       includeTaper: document.getElementById('includeTaper'),
@@ -737,7 +794,30 @@
 
       const inputAC = Math.max(0.5, parseFloat(els.acPower.value) || 6.6);
       const inputDC = Math.max(1, parseFloat(els.dcPower.value) || 88);
-      const priceAC = Math.max(0, parseFloat(els.acPrice.value) || 0);
+
+      // ✅ แก้ไขเฉพาะส่วนค่าไฟ AC: คำนวณตามเรทมิเตอร์ TOU + Ft ล่าสุด (+ VAT 7%)
+      const touOn = els.touMode.checked;
+      let priceAC = Math.max(0, parseFloat(els.acPrice.value) || 0);
+      let acRateNote = `${priceAC.toFixed(4)} บ./kWh (กรอกเอง)`;
+      if (touOn) {
+        const base = TOU_RATES[els.touPeriod.value] ?? TOU_RATES.off;
+        els.acPrice.value = base.toFixed(4); // ล็อกช่องค่าไฟฐานตามช่วง TOU ที่เลือก
+        const ftRaw = parseFloat(els.ftValue.value);
+        const ft = isFinite(ftRaw) ? ftRaw : FT_LATEST; // Ft ติดลบได้
+        const vatMul = els.includeVat.checked ? (1 + VAT_RATE) : 1.00;
+        priceAC = Math.max(0, (base + ft) * vatMul);
+        const periodLabel = els.touPeriod.value === 'on' ? 'On-Peak' : 'Off-Peak';
+        acRateNote = `TOU ${periodLabel} ${base.toFixed(4)} + Ft ${ft.toFixed(4)}${els.includeVat.checked ? ' × VAT 1.07' : ' (ไม่รวม VAT)'} = ${priceAC.toFixed(4)} บ./kWh`;
+        els.touFormula.textContent = `(${base.toFixed(4)} ${ft >= 0 ? '+' : '−'} ${Math.abs(ft).toFixed(4)}) × ${vatMul.toFixed(2)}`;
+      } else {
+        els.touFormula.textContent = 'ปิดโหมด TOU — ใช้ราคาที่กรอกเอง';
+      }
+      els.acPrice.readOnly = touOn;
+      els.acPrice.classList.toggle('opacity-60', touOn);
+      els.touControls.classList.toggle('hidden', !touOn);
+      els.touEffectivePrice.textContent = `${priceAC.toFixed(4)} บ./kWh`;
+
+      // DC: ราคาขายปลีกของสถานีรวมทุกอย่างแล้ว จึงไม่บวก Ft/VAT ซ้ำ (เหมือนเดิม)
       const priceDC = Math.max(0, parseFloat(els.dcPrice.value) || 0);
       const useLimit = els.limitByCarSpec.checked;
       const useLoss = els.includeLoss.checked;
@@ -797,7 +877,9 @@
       } else if (useLimit && inputDC > car.maxDC) {
         els.smartTipText.textContent = `คุณกรอกกำลังไฟตู้ DC ที่ ${inputDC} kW แต่รุ่น ${car.name} รับได้สูงสุด ${car.maxDC} kW ระบบจึงคำนวณที่ ${effDC} kW (หากต้องการบังคับคำนวณที่ ${inputDC} kW ให้ติ๊ก "จำกัดกำลังไฟตามสเปกรถ" ออกค่ะ)`;
       } else {
-        els.smartTipText.textContent = `การชาร์จด้วย AC ที่บ้านประหยัดกว่า DC ประมาณ ${Math.abs(diff).toFixed(0)} บาทต่อรอบ และช่วยถนอมอายุการใช้งานแบตเตอรี่ในระยะยาว ส่วนตู้ DC เหมาะสำหรับการเดินทางไกลที่ต้องการความรวดเร็วค่ะ`;
+        // ✅ แก้ไข: ต่อท้ายข้อความเดิมด้วยที่มาของเรท TOU + Ft ที่ใช้คำนวณ
+        els.smartTipText.textContent = `การชาร์จด้วย AC ที่บ้านประหยัดกว่า DC ประมาณ ${Math.abs(diff).toFixed(0)} บาทต่อรอบ และช่วยถนอมอายุการใช้งานแบตเตอรี่ในระยะยาว ส่วนตู้ DC เหมาะสำหรับการเดินทางไกลที่ต้องการความรวดเร็วค่ะ` +
+          (touOn ? ` (อัตราที่ใช้: ${priceAC.toFixed(4)} บ./kWh = TOU ${els.touPeriod.value === 'on' ? 'On-Peak 09:00–22:00 จ.–ศ.' : 'Off-Peak 22:00–09:00 + เสาร์–อาทิตย์/วันหยุด'} + Ft${els.includeVat.checked ? ' + VAT 7%' : ''} — ตั้งชาร์จหลัง 22:00 น. เพื่อเรท Off-Peak ที่ถูกที่สุดค่ะ)` : '');
       }
 
       // Update Charts
@@ -811,6 +893,7 @@
       lastSummaryText = `📊 สรุปคำนวณการชาร์จ EV | MG M2 Motorsport Ubonratchathani\n` +
         `🚗 รุ่น: ${car.name}\n` +
         `🔋 แบตเตอรี่: ${curSoc}% → ${tgtSoc}% (+${deltaPct}% | +${netEnergy.toFixed(2)} kWh | +${Math.round(addedRange)} กม.)\n` +
+        `⚙️ เรทค่าไฟ AC: ${acRateNote}\n` +
         `━━━━━━━━━━━━━━\n` +
         `🏠 AC (${effAC} kW): ${formatMinutes(acMinutes)} | ${acCost.toFixed(2)} ฿ (${acCostKm.toFixed(2)} ฿/กม.)\n` +
         `⚡ DC (${effDC} kW): ${formatMinutes(dcMinutes)} | ${dcCost.toFixed(2)} ฿ (${dcCostKm.toFixed(2)} ฿/กม.)\n` +
@@ -830,7 +913,9 @@
     [
       els.customCap, els.customRange, els.customMaxAC, els.customMaxDC,
       els.currentSocInput, els.targetSocInput,
-      els.acPower, els.acPrice, els.dcPower, els.dcPrice
+      els.acPower, els.acPrice, els.dcPower, els.dcPrice,
+      // ✅ เพิ่มใหม่: ให้แผง TOU + Ft อัปเดตผลแบบ Real-time
+      els.touMode, els.touPeriod, els.ftValue, els.includeVat
     ].forEach(el => {
       el.addEventListener('input', calculate);
       el.addEventListener('change', calculate);
