@@ -60,29 +60,23 @@
       min-height: 100vh;
     }
 
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-
+    .tabular-nums { font-variant-numeric: tabular-nums; }
     .ms-card {
       background: #FFFFFF;
       border: 1px solid #E2E8F0;
       box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
     }
-
     .ms-card-ac {
       background: #FFFFFF;
       border: 1.5px solid #67E8F9;
       box-shadow: 0 8px 24px rgba(6, 182, 212, 0.10);
     }
-
     .ms-card-dc {
       background: linear-gradient(145deg, #FFFFFF 0%, #FFF1F2 100%);
       border: 1.5px solid #FDA4AF;
       box-shadow: 0 8px 24px rgba(225, 29, 72, 0.10);
     }
 
-    /* Custom Range Sliders */
     input[type="range"].ms-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -91,24 +85,20 @@
       background: #E2E8F0;
       outline: none;
     }
-
     input[type="range"].ms-slider-ac::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 22px;
-      height: 22px;
+      width: 22px; height: 22px;
       border-radius: 50%;
       background: #06B6D4;
       border: 3px solid #FFFFFF;
       box-shadow: 0 2px 8px rgba(6, 182, 212, 0.45);
       cursor: pointer;
     }
-
     input[type="range"].ms-slider-dc::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 22px;
-      height: 22px;
+      width: 22px; height: 22px;
       border-radius: 50%;
       background: #E11D48;
       border: 3px solid #FFFFFF;
@@ -116,12 +106,10 @@
       cursor: pointer;
     }
 
-    /* Animated Charging Stripes */
     @keyframes chargingFlow {
       0% { background-position: 0 0; }
       100% { background-position: 40px 0; }
     }
-
     .charging-stripe-added {
       background-image: repeating-linear-gradient(
         -45deg,
@@ -133,10 +121,7 @@
       background-size: 28px 28px;
       animation: chargingFlow 1.1s linear infinite;
     }
-
-    .line-btn:hover {
-      box-shadow: 0 8px 22px rgba(6, 199, 85, 0.45);
-    }
+    .line-btn:hover { box-shadow: 0 8px 22px rgba(6, 199, 85, 0.45); }
   </style>
 </head>
 <body class="antialiased selection:bg-cyan-500 selection:text-white">
@@ -156,14 +141,12 @@
   <div class="w-full h-1.5 bg-gradient-to-r from-[#06B6D4] via-[#0F172A] to-[#E11D48]"></div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
-    <!-- ==================== HEADER: M2 MOTORSPORT DARK ==================== -->
+    <!-- HEADER -->
     <header class="rounded-2xl bg-[#0F172A] text-white p-5 sm:p-6 mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 shadow-xl border border-slate-800 relative overflow-hidden">
-      <!-- Decorative diagonal accent -->
       <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-gradient-to-br from-[#E11D48]/25 to-[#F97316]/10 blur-2xl pointer-events-none"></div>
       <div class="absolute left-1/3 -bottom-16 w-48 h-48 rounded-full bg-[#06B6D4]/20 blur-2xl pointer-events-none"></div>
 
       <div class="flex items-center gap-4 relative z-10">
-        <!-- SVG โลโก้ MG แปดเหลี่ยม สีขาวคมชัด -->
         <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 flex items-center justify-center drop-shadow-md">
           <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="MG Logo">
             <polygon points="62,14 138,14 186,62 186,138 138,186 62,186 14,138 14,62" fill="#FFFFFF"/>
@@ -187,7 +170,6 @@
         </div>
       </div>
 
-      <!-- ปุ่มคัดลอกส่ง LINE สีเขียวทางการ -->
       <div class="flex flex-wrap items-center gap-3 relative z-10">
         <button id="copyBtn" type="button" class="line-btn px-5 py-3 rounded-xl bg-[#06C755] hover:bg-[#05b34c] active:scale-[0.98] text-white font-semibold text-sm flex items-center gap-2 shadow-lg transition cursor-pointer">
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -198,7 +180,7 @@
       </div>
     </header>
 
-    <!-- ==================== MAIN GRID ==================== -->
+    <!-- MAIN GRID -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <!-- LEFT: INPUT PANEL -->
       <aside class="lg:col-span-4 space-y-5">
@@ -208,14 +190,10 @@
             ตั้งค่ารถยนต์และหัวชาร์จ
           </h2>
 
-          <!-- เลือกรุ่นรถ MG -->
           <div class="mb-4">
             <label for="carModel" class="block text-xs font-semibold text-slate-700 mb-1.5">เลือกรุ่นรถยนต์ไฟฟ้า (MG / Custom)</label>
-            <select id="carModel" class="w-full rounded-xl bg-slate-50 border border-slate-300 focus:border-[#06B6D4] focus:ring-2 focus:ring-cyan-500/20 text-[#0F172A] font-medium text-sm px-3.5 py-2.5 outline-none transition">
-              <!-- เติมด้วย JS -->
-            </select>
+            <select id="carModel" class="w-full rounded-xl bg-slate-50 border border-slate-300 focus:border-[#06B6D4] focus:ring-2 focus:ring-cyan-500/20 text-[#0F172A] font-medium text-sm px-3.5 py-2.5 outline-none transition"></select>
 
-            <!-- สรุปสเปกรถ -->
             <div class="mt-3 grid grid-cols-3 gap-2 text-center">
               <div class="rounded-xl bg-slate-100 border border-slate-200 p-2.5">
                 <div class="text-[10px] font-medium text-slate-500">แบตเตอรี่</div>
@@ -238,11 +216,11 @@
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-[11px] text-slate-600 mb-1">ความจุแบต (kWh)</label>
-                <input id="customCap" type="number" step="0.1" min="5" max="200" value="60" class="w-full rounded-lg bg-white border border-slate-300 text-slate-900 text-sm px-2.5 py-1.5 tabular-nums outline-none focus:border-indigo-500" />
+                <input id="customCap" type="number" step="0.1" min="5" max="300" value="100" class="w-full rounded-lg bg-white border border-slate-300 text-slate-900 text-sm px-2.5 py-1.5 tabular-nums outline-none focus:border-indigo-500" />
               </div>
               <div>
                 <label class="block text-[11px] text-slate-600 mb-1">ระยะทางเต็ม (กม.)</label>
-                <input id="customRange" type="number" step="5" min="50" max="1500" value="450" class="w-full rounded-lg bg-white border border-slate-300 text-slate-900 text-sm px-2.5 py-1.5 tabular-nums outline-none focus:border-indigo-500" />
+                <input id="customRange" type="number" step="5" min="50" max="1500" value="600" class="w-full rounded-lg bg-white border border-slate-300 text-slate-900 text-sm px-2.5 py-1.5 tabular-nums outline-none focus:border-indigo-500" />
               </div>
               <div>
                 <label class="block text-[11px] text-slate-600 mb-1">รับ AC สูงสุด (kW)</label>
@@ -250,14 +228,14 @@
               </div>
               <div>
                 <label class="block text-[11px] text-slate-600 mb-1">รับ DC สูงสุด (kW)</label>
-                <input id="customMaxDC" type="number" step="1" min="10" max="400" value="120" class="w-full rounded-lg bg-white border border-slate-300 text-slate-900 text-sm px-2.5 py-1.5 tabular-nums outline-none focus:border-indigo-500" />
+                <input id="customMaxDC" type="number" step="1" min="10" max="500" value="396" class="w-full rounded-lg bg-white border border-slate-300 text-slate-900 text-sm px-2.5 py-1.5 tabular-nums outline-none focus:border-indigo-500" />
               </div>
             </div>
           </div>
 
           <hr class="border-slate-200 my-4" />
 
-          <!-- Current SOC (%) -->
+          <!-- Current SOC -->
           <div class="mb-4">
             <div class="flex items-center justify-between mb-1.5">
               <label for="currentSocInput" class="text-xs font-semibold text-slate-700">% แบตเตอรี่คงเหลือ (Current SOC)</label>
@@ -269,7 +247,7 @@
             <input id="currentSocSlider" type="range" min="0" max="100" value="20" class="w-full ms-slider ms-slider-ac" />
           </div>
 
-          <!-- Target SOC (%) -->
+          <!-- Target SOC -->
           <div class="mb-4">
             <div class="flex items-center justify-between mb-1.5">
               <label for="targetSocInput" class="text-xs font-semibold text-slate-700">% แบตเตอรี่เป้าหมาย (Target SOC)</label>
@@ -289,7 +267,6 @@
 
           <!-- ตั้งค่า AC & DC -->
           <div class="grid grid-cols-2 gap-3 mb-4">
-            <!-- AC Home -->
             <div class="p-3 rounded-xl bg-[#ECFEFF] border border-cyan-200 space-y-2.5">
               <div class="text-xs font-bold text-[#0891B2] flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#06B6D4]"></span> AC (บ้าน)
@@ -316,14 +293,13 @@
               </div>
             </div>
 
-            <!-- DC Fast -->
             <div class="p-3 rounded-xl bg-[#FFF1F2] border border-rose-200 space-y-2.5">
               <div class="text-xs font-bold text-[#E11D48] flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#E11D48]"></span> DC (สถานี)
               </div>
               <div>
                 <label class="block text-[11px] text-rose-800 mb-1">กำลังไฟตู้ (kW)</label>
-                <input id="dcPower" list="dcPresets" type="number" step="1" min="10" max="400" value="88" class="w-full rounded-lg bg-white border border-rose-300 text-[#0F172A] font-semibold text-sm px-2.5 py-1.5 tabular-nums outline-none focus:border-[#E11D48]" />
+                <input id="dcPower" list="dcPresets" type="number" step="1" min="10" max="500" value="88" class="w-full rounded-lg bg-white border border-rose-300 text-[#0F172A] font-semibold text-sm px-2.5 py-1.5 tabular-nums outline-none focus:border-[#E11D48]" />
                 <datalist id="dcPresets">
                   <option value="50"></option>
                   <option value="60"></option>
@@ -331,7 +307,7 @@
                   <option value="120"></option>
                   <option value="140"></option>
                   <option value="153"></option>
-                  <option value="396"></option>                  
+                  <option value="396"></option>
                 </datalist>
               </div>
               <div>
@@ -343,6 +319,14 @@
 
           <!-- Toggle Options -->
           <div class="space-y-2.5">
+            <label class="flex items-center justify-between p-3 rounded-xl bg-amber-50 border border-amber-200 cursor-pointer hover:border-amber-400 transition">
+              <div>
+                <div class="text-xs font-semibold text-amber-900">จำกัดกำลังไฟตามสเปกรถ</div>
+                <div class="text-[10px] text-amber-700">ปิดไว้หากต้องการบังคับคำนวณตามกำลังไฟที่กรอก (เช่น 396 kW)</div>
+              </div>
+              <input id="limitByCarSpec" type="checkbox" checked class="w-4 h-4 accent-amber-500 rounded cursor-pointer" />
+            </label>
+
             <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-cyan-300 transition">
               <div>
                 <div class="text-xs font-semibold text-[#0F172A]">คำนวณ Loss การแปลงไฟ</div>
@@ -378,7 +362,6 @@
             </button>
           </div>
 
-          <!-- Savings Pill -->
           <div id="savingsPill" class="px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center gap-1.5 tabular-nums">
             <svg class="w-4 h-4 text-[#10B981]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -387,7 +370,7 @@
           </div>
         </div>
 
-        <!-- Visual Animated Battery Bar -->
+        <!-- Visual Battery Bar -->
         <section class="ms-card rounded-2xl p-5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
@@ -401,16 +384,10 @@
             </div>
           </div>
 
-          <!-- Battery Shape -->
           <div class="flex items-center gap-1.5">
             <div class="relative w-full h-12 rounded-xl bg-slate-100 border-2 border-[#0F172A] overflow-hidden flex p-1">
-              <div id="barCurrent" class="h-full rounded-l-lg bg-gradient-to-r from-rose-500 to-amber-500 transition-all duration-300 flex items-center justify-center text-xs font-bold text-white tabular-nums overflow-hidden shadow-inner" style="width: 20%">
-                20%
-              </div>
-              <div id="barAdded" class="h-full charging-stripe-added transition-all duration-300 flex items-center justify-center text-xs font-bold text-white tabular-nums overflow-hidden" style="width: 60%">
-                +60%
-              </div>
-              <!-- เส้นแบ่ง 80% -->
+              <div id="barCurrent" class="h-full rounded-l-lg bg-gradient-to-r from-rose-500 to-amber-500 transition-all duration-300 flex items-center justify-center text-xs font-bold text-white tabular-nums overflow-hidden shadow-inner" style="width: 20%">20%</div>
+              <div id="barAdded" class="h-full charging-stripe-added transition-all duration-300 flex items-center justify-center text-xs font-bold text-white tabular-nums overflow-hidden" style="width: 60%">+60%</div>
               <div class="absolute top-0 bottom-0 left-[80%] border-l-2 border-dashed border-[#0F172A]/40 pointer-events-none"></div>
             </div>
             <div class="w-2.5 h-6 rounded-r-md bg-[#0F172A] shrink-0"></div>
@@ -424,9 +401,9 @@
           </div>
         </section>
 
-        <!-- Side-by-Side Comparison Cards -->
+        <!-- Comparison Cards -->
         <section id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- AC Charging Card (Electric Cyan) -->
+          <!-- AC Card -->
           <div id="acCard" class="ms-card-ac rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#06B6D4] to-[#0891B2]"></div>
             <div>
@@ -474,7 +451,7 @@
             </div>
           </div>
 
-          <!-- DC Fast Charge Card (Motorsport Red / Orange) -->
+          <!-- DC Card -->
           <div id="dcCard" class="ms-card-dc rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#E11D48] to-[#F97316]"></div>
             <div>
@@ -523,7 +500,7 @@
           </div>
         </section>
 
-        <!-- Charts Section -->
+        <!-- Charts -->
         <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div class="ms-card rounded-2xl p-5">
             <h3 class="font-display text-sm font-bold text-[#0F172A] mb-3 flex items-center gap-2">
@@ -546,7 +523,7 @@
           </div>
         </section>
 
-        <!-- Smart Tips (Indigo / Violet Accent) -->
+        <!-- Smart Tips -->
         <section class="rounded-2xl p-5 bg-indigo-50/80 border border-indigo-200 border-l-4 border-l-[#6366F1] shadow-sm">
           <div class="flex items-start gap-3">
             <div class="w-9 h-9 rounded-xl bg-[#6366F1] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
@@ -554,47 +531,33 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
               </svg>
             </div>
-            <div class="space-y-1.5">
-              <h3 class="font-display text-sm font-bold text-indigo-950">คำแนะนำอัจฉริยะ (Smart Insights)</h3>
-              <ul id="smartTipsList" class="text-xs sm:text-sm text-indigo-900/90 space-y-1 list-disc list-inside">
-                <li>กำลังวิเคราะห์ข้อมูล...</li>
-              </ul>
+            <div>
+              <h4 class="font-display font-bold text-indigo-950 text-sm mb-1">คำแนะนำอัจฉริยะจาก MG M2 Motorsport</h4>
+              <p id="smartTipText" class="text-xs sm:text-sm text-indigo-900/90 leading-relaxed"></p>
             </div>
           </div>
         </section>
       </main>
     </div>
-
-    <!-- Footer -->
-    <footer class="mt-8 pb-4 text-center text-xs text-slate-500">
-      <div class="font-display font-bold text-[#0F172A] tracking-wider mb-1">MG M2 MOTORSPORT UBONRATCHATHANI</div>
-      * ตัวเลขเป็นการประมาณการจากสเปกมาตรฐาน อัตราการชาร์จจริงอาจแตกต่างตามอุณหภูมิแบตเตอรี่และกำลังไฟจ่ายจริงของสถานีชาร์จ
-    </footer>
   </div>
 
   <script>
-    // ==================== 1. ฐานข้อมูลรุ่นรถ MG (ครบตามที่กำหนด) ====================
-    const EV_MODELS = [
-      { id: 'mg-urban-std', name: 'MG URBAN Standard (42.8 kWh)', cap: 42.8, maxAC: 6.6, maxDC: 82, range: 320 },
-      { id: 'mg-urban-max', name: 'MG URBAN Max / Ultra (53.9 kWh)', cap: 53.9, maxAC: 6.6, maxDC: 88, range: 400 },
-      { id: 'mg4-std', name: 'MG4 D (50 kWh)', cap: 50.0, maxAC: 6.6, maxDC: 88, range: 450 },
-      { id: 'mg4-lr', name: 'MG4 XLong Range (62.2 kWh)', cap: 62.2, maxAC: 6.6, maxDC: 140, range: 540 },
-      { id: 'mg-s5', name: 'MG S5 EV (64 kWh)', cap: 64.0, maxAC: 6.6, maxDC: 140, range: 550 },
-      { id: 'mg-zs', name: 'MG ZS EV (50.3 kWh)', cap: 50.3, maxAC: 7.0, maxDC: 80, range: 403 },
-       { id: 'mg-im6-lr', name: 'MG IM6 premium (75 kWh)', cap: 75.0, maxAC: 11.0, maxDC: 153, range: 550 },     
-      { id: 'mg-im6-lr', name: 'MG IM6 Long Range (100 kWh)', cap: 100.0, maxAC: 11.0, maxDC: 396, range: 750 },
-      { id: 'mg-im6-lr', name: 'MG IM6 performance (100 kWh)', cap: 100.0, maxAC: 11.0, maxDC: 396, range: 634 },
-       { id: 'mg-im6-lr', name: 'MG IM5 Long Range (100 kWh)', cap: 100.0, maxAC: 11.0, maxDC: 396, range: 860 },     
-      { id: 'mg-maxus7', name: 'MG MAXUS 7 (90 kWh)', cap: 90.0, maxAC: 11.0, maxDC: 120, range: 570 },
-      { id: 'mg-maxus9', name: 'MG MAXUS 9 (90 kWh)', cap: 90.0, maxAC: 11.0, maxDC: 120, range: 540 },
-      { id: 'custom', name: 'กำหนดสเปกเอง (Custom EV)', cap: 60.0, maxAC: 11.0, maxDC: 120, range: 450 },
+    const CAR_MODELS = [
+      { id: 'mg-urban-std', name: 'MG URBAN Standard (42.8 kWh)', cap: 42.8, range: 350, maxAC: 6.6, maxDC: 88 },
+      { id: 'mg-urban-max', name: 'MG URBAN Max / Ultra (53.9 kWh)', cap: 53.9, range: 430, maxAC: 6.6, maxDC: 88 },
+      { id: 'mg4-d', name: 'MG4 Electric D (49 kWh)', cap: 49.0, range: 423, maxAC: 6.6, maxDC: 88 },
+      { id: 'mg4-x', name: 'MG4 Electric X (64 kWh)', cap: 64.0, range: 540, maxAC: 11.0, maxDC: 140 },
+      { id: 'mg-s5-d', name: 'MG S5 EV D+ / X (50 kWh)', cap: 50.0, range: 416, maxAC: 6.6, maxDC: 88 },
+      { id: 'mg-s5-v', name: 'MG S5 EV V (64 kWh)', cap: 64.0, range: 550, maxAC: 11.0, maxDC: 140 },
+      { id: 'mg-zs-ev', name: 'MG ZS EV (50.3 kWh)', cap: 50.3, range: 403, maxAC: 6.6, maxDC: 80 },
+      { id: 'mg-im6-lr', name: 'MG IM6 Long Range (75 kWh)', cap: 75.0, range: 550, maxAC: 11.0, maxDC: 153 },
+      { id: 'mg-im6-perf', name: 'MG IM6 Performance (100 kWh)', cap: 100.0, range: 634, maxAC: 11.0, maxDC: 396 },
+      { id: 'mg-maxus7', name: 'MG MAXUS 7 (90 kWh)', cap: 90.0, range: 570, maxAC: 11.0, maxDC: 120 },
+      { id: 'mg-maxus9', name: 'MG MAXUS 9 (90 kWh)', cap: 90.0, range: 540, maxAC: 11.0, maxDC: 120 },
+      { id: 'custom', name: 'กำหนดเอง (Custom EV)', cap: 100.0, range: 600, maxAC: 11.0, maxDC: 396 }
     ];
 
-    let timeChart = null;
-    let costChart = null;
-    let lastSummaryText = '';
-
-    const el = {
+    const els = {
       carModel: document.getElementById('carModel'),
       specCap: document.getElementById('specCap'),
       specAC: document.getElementById('specAC'),
@@ -612,389 +575,329 @@
       acPrice: document.getElementById('acPrice'),
       dcPower: document.getElementById('dcPower'),
       dcPrice: document.getElementById('dcPrice'),
+      limitByCarSpec: document.getElementById('limitByCarSpec'),
       includeLoss: document.getElementById('includeLoss'),
       includeTaper: document.getElementById('includeTaper'),
       batterySubtitle: document.getElementById('batterySubtitle'),
       barCurrent: document.getElementById('barCurrent'),
       barAdded: document.getElementById('barAdded'),
-      legendCurrentDot: document.getElementById('legendCurrentDot'),
-      savingsPill: document.getElementById('savingsPill'),
       savingsPillText: document.getElementById('savingsPillText'),
-      acCard: document.getElementById('acCard'),
-      dcCard: document.getElementById('dcCard'),
-      cardsGrid: document.getElementById('cardsGrid'),
       acEffPowerBadge: document.getElementById('acEffPowerBadge'),
-      dcEffPowerBadge: document.getElementById('dcEffPowerBadge'),
       acTime: document.getElementById('acTime'),
       acCost: document.getElementById('acCost'),
       acCostPerKm: document.getElementById('acCostPerKm'),
       acRange: document.getElementById('acRange'),
       acEnergy: document.getElementById('acEnergy'),
       acLossTag: document.getElementById('acLossTag'),
+      dcEffPowerBadge: document.getElementById('dcEffPowerBadge'),
       dcTime: document.getElementById('dcTime'),
       dcCost: document.getElementById('dcCost'),
       dcCostPerKm: document.getElementById('dcCostPerKm'),
       dcRange: document.getElementById('dcRange'),
       dcEnergy: document.getElementById('dcEnergy'),
       dcLossTag: document.getElementById('dcLossTag'),
-      smartTipsList: document.getElementById('smartTipsList'),
+      smartTipText: document.getElementById('smartTipText'),
+      acCard: document.getElementById('acCard'),
+      dcCard: document.getElementById('dcCard'),
+      cardsGrid: document.getElementById('cardsGrid'),
       copyBtn: document.getElementById('copyBtn'),
       toastBox: document.getElementById('toastBox'),
       toastText: document.getElementById('toastText'),
     };
 
-    function formatDuration(hours) {
-      if (!isFinite(hours) || hours <= 0) return '0 นาที';
-      const totalMins = Math.round(hours * 60);
-      const h = Math.floor(totalMins / 60);
-      const m = totalMins % 60;
+    let timeChart, costChart;
+    let lastSummaryText = '';
+
+    // เติมรายชื่อรุ่นรถ
+    CAR_MODELS.forEach(car => {
+      const opt = document.createElement('option');
+      opt.value = car.id;
+      opt.textContent = car.name;
+      els.carModel.appendChild(opt);
+    });
+    // ตั้งค่าเริ่มต้นเป็น MG IM6 Performance 100 kWh เพื่อเห็น 396 kW ชัดเจน
+    els.carModel.value = 'mg-im6-perf';
+    els.dcPower.value = 396;
+    els.acPower.value = 11;
+
+    function getSelectedCar() {
+      const id = els.carModel.value;
+      if (id === 'custom') {
+        return {
+          name: 'Custom EV',
+          cap: Math.max(1, parseFloat(els.customCap.value) || 100),
+          range: Math.max(10, parseFloat(els.customRange.value) || 600),
+          maxAC: Math.max(1, parseFloat(els.customMaxAC.value) || 11),
+          maxDC: Math.max(10, parseFloat(els.customMaxDC.value) || 396)
+        };
+      }
+      return CAR_MODELS.find(c => c.id === id) || CAR_MODELS[0];
+    }
+
+    function formatMinutes(totalMin) {
+      if (!isFinite(totalMin) || totalMin <= 0) return '0 นาที';
+      const mins = Math.round(totalMin);
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
       if (h === 0) return `${m} นาที`;
       if (m === 0) return `${h} ชม.`;
       return `${h} ชม. ${m} นาที`;
     }
 
-    function showToast(msg) {
-      el.toastText.textContent = msg;
-      el.toastBox.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        el.toastBox.classList.remove('translate-y-4', 'opacity-0');
-      });
-      setTimeout(() => {
-        el.toastBox.classList.add('translate-y-4', 'opacity-0');
-        setTimeout(() => el.toastBox.classList.add('hidden'), 300);
-      }, 2400);
-    }
-
-    function getSelectedCar() {
-      const selected = EV_MODELS.find(m => m.id === el.carModel.value) || EV_MODELS[0];
-      if (selected.id === 'custom') {
-        return {
-          name: 'รถยนต์ไฟฟ้า (Custom EV)',
-          cap: Math.max(1, parseFloat(el.customCap.value) || 60),
-          maxAC: Math.max(1, parseFloat(el.customMaxAC.value) || 11),
-          maxDC: Math.max(5, parseFloat(el.customMaxDC.value) || 120),
-          range: Math.max(50, parseFloat(el.customRange.value) || 450),
-        };
+    function calcDCTimeMinutes(cap, startPct, endPct, effPowerKw, useTaper) {
+      if (endPct <= startPct || effPowerKw <= 0) return 0;
+      let totalHours = 0;
+      const step = 1; // คำนวณทีละ 1%
+      for (let soc = startPct; soc < endPct; soc += step) {
+        const nextSoc = Math.min(endPct, soc + step);
+        const energyStep = cap * ((nextSoc - soc) / 100);
+        let pFactor = 1.0;
+        if (useTaper) {
+          if (soc >= 90) pFactor = 0.25;
+          else if (soc >= 80) pFactor = 0.50;
+        }
+        const kw = Math.max(1, effPowerKw * pFactor);
+        totalHours += energyStep / kw;
       }
-      return selected;
-    }
-
-    function initModels() {
-      EV_MODELS.forEach(model => {
-        const opt = document.createElement('option');
-        opt.value = model.id;
-        opt.textContent = model.name;
-        el.carModel.appendChild(opt);
-      });
+      return totalHours * 60;
     }
 
     function initCharts() {
-      const commonOptions = {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: '#0F172A',
-            titleColor: '#FFFFFF',
-            bodyColor: '#E2E8F0',
-            padding: 10,
-            cornerRadius: 8,
-            titleFont: { family: 'Prompt' },
-            bodyFont: { family: 'Prompt' },
-          },
-        },
-        scales: {
-          x: {
-            ticks: { color: '#0F172A', font: { family: 'Prompt', size: 12, weight: '600' } },
-            grid: { display: false },
-          },
-          y: {
-            beginAtZero: true,
-            ticks: { color: '#64748B', font: { family: 'Prompt', size: 11 } },
-            grid: { color: '#E2E8F0' },
-          },
-        },
-      };
-
-      timeChart = new Chart(document.getElementById('timeChart'), {
+      const timeCtx = document.getElementById('timeChart').getContext('2d');
+      timeChart = new Chart(timeCtx, {
         type: 'bar',
         data: {
-          labels: ['AC (Home)', 'DC (Fast)'],
+          labels: ['AC (บ้าน)', 'DC (สถานี)'],
           datasets: [{
-            label: 'เวลา (นาที)',
+            label: 'เวลาชาร์จ (นาที)',
             data: [0, 0],
             backgroundColor: ['#06B6D4', '#E11D48'],
-            hoverBackgroundColor: ['#0891B2', '#F97316'],
             borderRadius: 10,
-            barThickness: 54,
-          }],
+            maxBarThickness: 64
+          }]
         },
-        options: commonOptions,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
       });
 
-      costChart = new Chart(document.getElementById('costChart'), {
+      const costCtx = document.getElementById('costChart').getContext('2d');
+      costChart = new Chart(costCtx, {
         type: 'bar',
         data: {
-          labels: ['AC (Home)', 'DC (Fast)'],
+          labels: ['AC (บ้าน)', 'DC (สถานี)'],
           datasets: [{
-            label: 'ค่าใช้จ่าย (บาท)',
+            label: 'ค่าไฟ (บาท)',
             data: [0, 0],
             backgroundColor: ['#10B981', '#F97316'],
-            hoverBackgroundColor: ['#059669', '#E11D48'],
             borderRadius: 10,
-            barThickness: 54,
-          }],
+            maxBarThickness: 64
+          }]
         },
-        options: commonOptions,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
       });
     }
 
-    function calculateAndRender() {
+    function calculate() {
       const car = getSelectedCar();
+      els.customSpecBox.classList.toggle('hidden', els.carModel.value !== 'custom');
 
-      el.customSpecBox.classList.toggle('hidden', el.carModel.value !== 'custom');
+      els.specCap.textContent = `${car.cap} kWh`;
+      els.specAC.textContent = `${car.maxAC} kW`;
+      els.specDC.textContent = `${car.maxDC} kW`;
 
-      el.specCap.textContent = `${car.cap} kWh`;
-      el.specAC.textContent = `${car.maxAC} kW`;
-      el.specDC.textContent = `${car.maxDC} kW`;
+      let curSoc = Math.min(100, Math.max(0, parseFloat(els.currentSocInput.value) || 0));
+      let tgtSoc = Math.min(100, Math.max(0, parseFloat(els.targetSocInput.value) || 0));
+      els.currentSocSlider.value = curSoc;
+      els.targetSocSlider.value = tgtSoc;
 
-      let currentSoc = Math.min(100, Math.max(0, parseFloat(el.currentSocInput.value) || 0));
-      let targetSoc = Math.min(100, Math.max(0, parseFloat(el.targetSocInput.value) || 0));
-      const deltaSoc = Math.max(0, targetSoc - currentSoc);
+      const deltaPct = Math.max(0, tgtSoc - curSoc);
+      const netEnergy = car.cap * (deltaPct / 100);
+      const addedRange = car.range * (deltaPct / 100);
 
-      const netKwh = car.cap * (deltaSoc / 100);
-      const rangeAdded = car.range * (deltaSoc / 100);
+      // Update Battery Bar
+      els.barCurrent.style.width = `${curSoc}%`;
+      els.barCurrent.textContent = curSoc >= 8 ? `${curSoc}%` : '';
+      els.barAdded.style.width = `${deltaPct}%`;
+      els.barAdded.textContent = deltaPct >= 8 ? `+${deltaPct}%` : '';
+      els.batterySubtitle.textContent = `ชาร์จจาก ${curSoc}% ไปยัง ${tgtSoc}% (+${deltaPct}% | +${netEnergy.toFixed(2)} kWh)`;
 
-      // Dynamic color for current battery bar (0-20 red/orange, 20-50 amber, 50-100 emerald)
-      if (currentSoc <= 20) {
-        el.barCurrent.className = 'h-full rounded-l-lg bg-gradient-to-r from-[#E11D48] to-[#F97316] transition-all duration-300 flex items-center justify-center text-xs font-bold text-white tabular-nums overflow-hidden';
-        el.legendCurrentDot.className = 'w-2.5 h-2.5 rounded-sm bg-[#E11D48]';
-      } else if (currentSoc <= 50) {
-        el.barCurrent.className = 'h-full rounded-l-lg bg-gradient-to-r from-amber-500 to-yellow-400 transition-all duration-300 flex items-center justify-center text-xs font-bold text-slate-900 tabular-nums overflow-hidden';
-        el.legendCurrentDot.className = 'w-2.5 h-2.5 rounded-sm bg-amber-500';
-      } else {
-        el.barCurrent.className = 'h-full rounded-l-lg bg-gradient-to-r from-[#10B981] to-teal-400 transition-all duration-300 flex items-center justify-center text-xs font-bold text-white tabular-nums overflow-hidden';
-        el.legendCurrentDot.className = 'w-2.5 h-2.5 rounded-sm bg-[#10B981]';
-      }
+      const inputAC = Math.max(0.5, parseFloat(els.acPower.value) || 6.6);
+      const inputDC = Math.max(1, parseFloat(els.dcPower.value) || 88);
+      const priceAC = Math.max(0, parseFloat(els.acPrice.value) || 0);
+      const priceDC = Math.max(0, parseFloat(els.dcPrice.value) || 0);
+      const useLimit = els.limitByCarSpec.checked;
+      const useLoss = els.includeLoss.checked;
+      const useTaper = els.includeTaper.checked;
 
-      el.batterySubtitle.textContent = deltaSoc > 0
-        ? `ชาร์จจาก ${currentSoc}% ไปยัง ${targetSoc}% (+${deltaSoc}% | สุทธิ +${netKwh.toFixed(2)} kWh)`
-        : `แบตเตอรี่คงเหลือ ${currentSoc}% (กรุณาตั้งค่าเป้าหมายให้สูงกว่าปัจจุบัน)`;
+      // กำลังไฟที่ใช้คำนวณจริง
+      const effAC = useLimit ? Math.min(inputAC, car.maxAC) : inputAC;
+      const effDC = useLimit ? Math.min(inputDC, car.maxDC) : inputDC;
 
-      el.barCurrent.style.width = `${currentSoc}%`;
-      el.barCurrent.textContent = currentSoc >= 10 ? `${currentSoc}%` : '';
-      el.barAdded.style.width = `${deltaSoc}%`;
-      el.barAdded.textContent = deltaSoc >= 10 ? `+${deltaSoc}%` : '';
+      // แสดง Badge กำลังไฟให้ชัดเจนหากโดนจำกัดสเปกรถ
+      els.acEffPowerBadge.textContent = (useLimit && inputAC > car.maxAC) ? `${effAC} kW (จำกัดตามรถ)` : `${effAC} kW`;
+      els.dcEffPowerBadge.textContent = (useLimit && inputDC > car.maxDC) ? `${effDC} kW (ตู้ ${inputDC})` : `${effDC} kW`;
 
-      const useLoss = el.includeLoss.checked;
-      const useTaper = el.includeTaper.checked;
-
+      // พลังงานรวมที่จ่ายจากมิเตอร์/ตู้ (รวม Loss)
       const acLossFactor = useLoss ? 1.10 : 1.00;
       const dcLossFactor = useLoss ? 1.05 : 1.00;
+      const acTotalEnergy = netEnergy * acLossFactor;
+      const dcTotalEnergy = netEnergy * dcLossFactor;
 
-      const acTotalKwh = netKwh * acLossFactor;
-      const dcTotalKwh = netKwh * dcLossFactor;
+      // เวลาชาร์จ (นาที)
+      const acMinutes = effAC > 0 ? (acTotalEnergy / effAC) * 60 : 0;
+      const dcMinutes = calcDCTimeMinutes(car.cap, curSoc, tgtSoc, effDC, useTaper) * (useLoss ? 1.05 : 1.00);
 
-      const userAcPower = Math.max(0.5, parseFloat(el.acPower.value) || 6.6);
-      const userDcPower = Math.max(1, parseFloat(el.dcPower.value) || 88);
-      const effAcPower = Math.min(userAcPower, car.maxAC);
-      const effDcPower = Math.min(userDcPower, car.maxDC);
+      // ค่าใช้จ่าย
+      const acCost = acTotalEnergy * priceAC;
+      const dcCost = dcTotalEnergy * priceDC;
+      const acCostKm = addedRange > 0 ? acCost / addedRange : 0;
+      const dcCostKm = addedRange > 0 ? dcCost / addedRange : 0;
 
-      const acHours = effAcPower > 0 ? acTotalKwh / effAcPower : 0;
+      // Render AC
+      els.acTime.textContent = formatMinutes(acMinutes);
+      els.acCost.textContent = `${acCost.toFixed(2)} ฿`;
+      els.acCostPerKm.textContent = `${acCostKm.toFixed(2)} ฿/กม.`;
+      els.acRange.textContent = `+${Math.round(addedRange)} กม.`;
+      els.acEnergy.textContent = `${acTotalEnergy.toFixed(2)} kWh`;
+      els.acLossTag.textContent = useLoss ? 'รวม Loss ~10%' : 'ไม่รวม Loss';
 
-      let dcHours = 0;
-      if (deltaSoc > 0 && effDcPower > 0) {
-        if (!useTaper || targetSoc <= 80) {
-          dcHours = dcTotalKwh / effDcPower;
-        } else {
-          const partBelow80 = Math.max(0, 80 - currentSoc);
-          const partAbove80 = targetSoc - Math.max(80, currentSoc);
-          const kwhBelow80 = car.cap * (partBelow80 / 100) * dcLossFactor;
-          const kwhAbove80 = car.cap * (partAbove80 / 100) * dcLossFactor;
-          const taperPower = effDcPower * 0.45;
-          dcHours = (kwhBelow80 / effDcPower) + (kwhAbove80 / taperPower);
-        }
-      }
+      // Render DC
+      els.dcTime.textContent = formatMinutes(dcMinutes);
+      els.dcCost.textContent = `${dcCost.toFixed(2)} ฿`;
+      els.dcCostPerKm.textContent = `${dcCostKm.toFixed(2)} ฿/กม.`;
+      els.dcRange.textContent = `+${Math.round(addedRange)} กม.`;
+      els.dcEnergy.textContent = `${dcTotalEnergy.toFixed(2)} kWh`;
+      els.dcLossTag.textContent = `${useLoss ? 'Loss ~5%' : 'No Loss'}${useTaper ? ' + Taper' : ''}`;
 
-      const acPrice = Math.max(0, parseFloat(el.acPrice.value) || 0);
-      const dcPrice = Math.max(0, parseFloat(el.dcPrice.value) || 0);
-      const acCost = acTotalKwh * acPrice;
-      const dcCost = dcTotalKwh * dcPrice;
-      const acCostPerKm = rangeAdded > 0 ? acCost / rangeAdded : 0;
-      const dcCostPerKm = rangeAdded > 0 ? dcCost / rangeAdded : 0;
-
-      const saving = dcCost - acCost;
-      if (saving > 0) {
-        el.savingsPill.className = 'px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center gap-1.5 tabular-nums';
-        el.savingsPillText.textContent = `AC ประหยัดกว่า ${saving.toFixed(2)} ฿`;
-      } else if (saving < 0) {
-        el.savingsPill.className = 'px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-center gap-1.5 tabular-nums';
-        el.savingsPillText.textContent = `DC ประหยัดกว่า ${Math.abs(saving).toFixed(2)} ฿`;
+      // Savings
+      const diff = dcCost - acCost;
+      if (diff >= 0) {
+        els.savingsPillText.textContent = `AC ประหยัดกว่า ${diff.toFixed(2)} ฿`;
       } else {
-        el.savingsPillText.textContent = 'ค่าไฟ AC และ DC เท่ากัน';
+        els.savingsPillText.textContent = `DC ประหยัดกว่า ${Math.abs(diff).toFixed(2)} ฿`;
       }
 
-      el.acEffPowerBadge.textContent = effAcPower < userAcPower
-        ? `${effAcPower} kW (สูงสุดรถ)`
-        : `${effAcPower} kW`;
-      el.acTime.textContent = formatDuration(acHours);
-      el.acCost.textContent = `${acCost.toFixed(2)} ฿`;
-      el.acCostPerKm.textContent = `${acCostPerKm.toFixed(2)} ฿/กม.`;
-      el.acRange.textContent = `+${Math.round(rangeAdded)} กม.`;
-      el.acEnergy.textContent = `${acTotalKwh.toFixed(2)} kWh`;
-      el.acLossTag.textContent = useLoss ? 'Loss ~10%' : 'ไม่รวม Loss';
+      // Smart Tip
+      if (deltaPct === 0) {
+        els.smartTipText.textContent = 'กรุณาตั้งค่า % เป้าหมายให้สูงกว่า % คงเหลือเพื่อดูผลการวิเคราะห์ค่ะ';
+      } else if (useLimit && inputDC > car.maxDC) {
+        els.smartTipText.textContent = `คุณกรอกกำลังไฟตู้ DC ที่ ${inputDC} kW แต่รุ่น ${car.name} รับได้สูงสุด ${car.maxDC} kW ระบบจึงคำนวณที่ ${effDC} kW (หากต้องการบังคับคำนวณที่ ${inputDC} kW ให้ติ๊ก "จำกัดกำลังไฟตามสเปกรถ" ออกค่ะ)`;
+      } else {
+        els.smartTipText.textContent = `การชาร์จด้วย AC ที่บ้านประหยัดกว่า DC ประมาณ ${Math.abs(diff).toFixed(0)} บาทต่อรอบ และช่วยถนอมอายุการใช้งานแบตเตอรี่ในระยะยาว ส่วนตู้ DC เหมาะสำหรับการเดินทางไกลที่ต้องการความรวดเร็วค่ะ`;
+      }
 
-      el.dcEffPowerBadge.textContent = effDcPower < userDcPower
-        ? `${effDcPower} kW (สูงสุดรถ)`
-        : `${effDcPower} kW`;
-      el.dcTime.textContent = formatDuration(dcHours);
-      el.dcCost.textContent = `${dcCost.toFixed(2)} ฿`;
-      el.dcCostPerKm.textContent = `${dcCostPerKm.toFixed(2)} ฿/กม.`;
-      el.dcRange.textContent = `+${Math.round(rangeAdded)} กม.`;
-      el.dcEnergy.textContent = `${dcTotalKwh.toFixed(2)} kWh`;
-      el.dcLossTag.textContent = useLoss ? (useTaper ? 'Loss ~5% + Taper' : 'Loss ~5%') : 'ไม่รวม Loss';
-
+      // Update Charts
       if (timeChart && costChart) {
-        timeChart.data.datasets[0].data = [Math.round(acHours * 60), Math.round(dcHours * 60)];
+        timeChart.data.datasets[0].data = [Math.round(acMinutes), Math.round(dcMinutes)];
         timeChart.update();
-
-        costChart.data.datasets[0].data = [Number(acCost.toFixed(2)), Number(dcCost.toFixed(2))];
+        costChart.data.datasets[0].data = [parseFloat(acCost.toFixed(2)), parseFloat(dcCost.toFixed(2))];
         costChart.update();
       }
 
-      const tips = [];
-      if (deltaSoc === 0) {
-        tips.push('กรุณาปรับ "% แบตเตอรี่เป้าหมาย" ให้มากกว่า "% แบตเตอรี่คงเหลือ" เพื่อเริ่มคำนวณค่ะ');
-      } else {
-        if (targetSoc > 80) {
-          tips.push('แนะนำการชาร์จ DC แค่ 80% เพื่อถนอมอายุแบตเตอรี่และประหยัดเวลาช่วง Taper Curve (80–100%)');
-        }
-        if (saving > 0) {
-          tips.push(`การชาร์จ AC ที่บ้านประหยัดค่าไฟได้ประมาณ ${saving.toFixed(2)} บาท ต่อรอบเมื่อเทียบกับตู้ DC`);
-        }
-        if (acPrice <= 3.0) {
-          tips.push('อัตราค่าไฟ AC อยู่ในเกณฑ์ TOU Off-Peak คุ้มค่ามาก แนะนำตั้งเวลาชาร์จช่วง 22:00 – 09:00 น.');
-        }
-        if (userAcPower > car.maxAC) {
-          tips.push(`รถรุ่นนี้รองรับ AC สูงสุดที่ ${car.maxAC} kW ระบบจะคำนวณตามกำลังไฟสูงสุดที่รถรับได้`);
-        }
-        if (userDcPower > car.maxDC) {
-          tips.push(`รถรุ่นนี้รองรับ DC สูงสุดที่ ${car.maxDC} kW ระบบจะคำนวณตามกำลังไฟสูงสุดที่รถรับได้`);
-        }
+      lastSummaryText = `📊 สรุปคำนวณการชาร์จ EV | MG M2 Motorsport Ubonratchathani\n` +
+        `🚗 รุ่น: ${car.name}\n` +
+        `🔋 แบตเตอรี่: ${curSoc}% → ${tgtSoc}% (+${deltaPct}% | +${netEnergy.toFixed(2)} kWh | +${Math.round(addedRange)} กม.)\n` +
+        `━━━━━━━━━━━━━━\n` +
+        `🏠 AC (${effAC} kW): ${formatMinutes(acMinutes)} | ${acCost.toFixed(2)} ฿ (${acCostKm.toFixed(2)} ฿/กม.)\n` +
+        `⚡ DC (${effDC} kW): ${formatMinutes(dcMinutes)} | ${dcCost.toFixed(2)} ฿ (${dcCostKm.toFixed(2)} ฿/กม.)\n` +
+        `💡 ประหยัดกว่า: ${diff >= 0 ? 'AC' : 'DC'} ${Math.abs(diff).toFixed(2)} บาท`;
+    }
+
+    // Event Listeners (รองรับทั้ง input และ change เพื่อให้เปลี่ยนค่าแบบ Real-time)
+    els.carModel.addEventListener('change', () => {
+      const car = getSelectedCar();
+      if (els.carModel.value !== 'custom') {
+        els.acPower.value = car.maxAC;
+        els.dcPower.value = car.maxDC;
       }
-      el.smartTipsList.innerHTML = tips.map(t => `<li>${t}</li>`).join('');
-
-      lastSummaryText = [
-        `MG M2 MOTORSPORT UBONRATCHATHANI`,
-        `สรุปการคำนวณการชาร์จรถยนต์ไฟฟ้า`,
-        `--------------------------------`,
-        `รุ่นรถ: ${car.name}`,
-        `ระดับแบตเตอรี่: ${currentSoc}% → ${targetSoc}% (+${deltaSoc}%)`,
-        `ระยะทางที่ได้เพิ่มโดยประมาณ: +${Math.round(rangeAdded)} กม.`,
-        ``,
-        `AC Charging (บ้าน) : ${effAcPower} kW | ${acPrice.toFixed(2)} บ./หน่วย`,
-        `• เวลาที่ใช้: ${formatDuration(acHours)}`,
-        `• พลังงานรวม: ${acTotalKwh.toFixed(2)} kWh (สุทธิ ${netKwh.toFixed(2)} kWh)`,
-        `• ค่าไฟโดยประมาณ: ${acCost.toFixed(2)} บาท (${acCostPerKm.toFixed(2)} บ./กม.)`,
-        ``,
-        `DC Fast Charge (สถานี) : ${effDcPower} kW | ${dcPrice.toFixed(2)} บ./หน่วย`,
-        `• เวลาที่ใช้: ${formatDuration(dcHours)}`,
-        `• พลังงานรวม: ${dcTotalKwh.toFixed(2)} kWh (สุทธิ ${netKwh.toFixed(2)} kWh)`,
-        `• ค่าไฟโดยประมาณ: ${dcCost.toFixed(2)} บาท (${dcCostPerKm.toFixed(2)} บ./กม.)`,
-        `--------------------------------`,
-        `ยินดีให้บริการค่ะ | M2 MOTORSPORT อุบลราชธานี`,
-      ].join('\n');
-    }
-
-    function bindEvents() {
-      el.carModel.addEventListener('change', () => {
-        const car = getSelectedCar();
-        el.dcPower.value = car.maxDC;
-        calculateAndRender();
-      });
-
-      el.currentSocSlider.addEventListener('input', e => {
-        el.currentSocInput.value = e.target.value;
-        calculateAndRender();
-      });
-      el.currentSocInput.addEventListener('input', e => {
-        el.currentSocSlider.value = e.target.value;
-        calculateAndRender();
-      });
-
-      el.targetSocSlider.addEventListener('input', e => {
-        el.targetSocInput.value = e.target.value;
-        calculateAndRender();
-      });
-      el.targetSocInput.addEventListener('input', e => {
-        el.targetSocSlider.value = e.target.value;
-        calculateAndRender();
-      });
-
-      document.querySelectorAll('.quick-target').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const val = btn.dataset.target;
-          el.targetSocInput.value = val;
-          el.targetSocSlider.value = val;
-          calculateAndRender();
-        });
-      });
-
-      [
-        el.customCap, el.customRange, el.customMaxAC, el.customMaxDC,
-        el.acPower, el.acPrice, el.dcPower, el.dcPrice,
-        el.includeLoss, el.includeTaper,
-      ].forEach(input => input.addEventListener('input', calculateAndRender));
-
-      document.querySelectorAll('.mode-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          document.querySelectorAll('.mode-tab').forEach(t => {
-            t.className = 'mode-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-white text-slate-600 border border-slate-300 hover:border-[#0F172A] hover:text-[#0F172A]';
-          });
-          const mode = tab.dataset.mode;
-          if (mode === 'both') {
-            tab.className = 'mode-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-[#0F172A] text-white shadow-sm';
-            el.acCard.classList.remove('hidden');
-            el.dcCard.classList.remove('hidden');
-            el.cardsGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-5';
-          } else if (mode === 'ac') {
-            tab.className = 'mode-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-[#06B6D4] text-white shadow-sm';
-            el.acCard.classList.remove('hidden');
-            el.dcCard.classList.add('hidden');
-            el.cardsGrid.className = 'grid grid-cols-1 gap-5';
-          } else {
-            tab.className = 'mode-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-[#E11D48] text-white shadow-sm';
-            el.acCard.classList.add('hidden');
-            el.dcCard.classList.remove('hidden');
-            el.cardsGrid.className = 'grid grid-cols-1 gap-5';
-          }
-        });
-      });
-
-      el.copyBtn.addEventListener('click', () => {
-        const ta = document.createElement('textarea');
-        ta.value = lastSummaryText;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('คัดลอกสรุปสำหรับส่ง LINE เรียบร้อยแล้ว!');
-        } catch (err) {
-          showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาลองอีกครั้ง');
-        }
-        document.body.removeChild(ta);
-      });
-    }
-
-    window.addEventListener('load', () => {
-      initModels();
-      initCharts();
-      bindEvents();
-      calculateAndRender();
+      calculate();
     });
+
+    [
+      els.customCap, els.customRange, els.customMaxAC, els.customMaxDC,
+      els.currentSocInput, els.targetSocInput,
+      els.acPower, els.acPrice, els.dcPower, els.dcPrice
+    ].forEach(el => {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    });
+
+    els.currentSocSlider.addEventListener('input', () => {
+      els.currentSocInput.value = els.currentSocSlider.value;
+      calculate();
+    });
+    els.targetSocSlider.addEventListener('input', () => {
+      els.targetSocInput.value = els.targetSocSlider.value;
+      calculate();
+    });
+
+    [els.limitByCarSpec, els.includeLoss, els.includeTaper].forEach(el => {
+      el.addEventListener('change', calculate);
+    });
+
+    document.querySelectorAll('.quick-target').forEach(btn => {
+      btn.addEventListener('click', () => {
+        els.targetSocInput.value = btn.dataset.target;
+        calculate();
+      });
+    });
+
+    // Mode Tabs
+    document.querySelectorAll('.mode-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.mode-tab').forEach(t => {
+          t.classList.remove('bg-[#0F172A]', 'text-white', 'shadow-sm');
+          t.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-300');
+        });
+        tab.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-300');
+        tab.classList.add('bg-[#0F172A]', 'text-white', 'shadow-sm');
+
+        const mode = tab.dataset.mode;
+        if (mode === 'both') {
+          els.acCard.classList.remove('hidden');
+          els.dcCard.classList.remove('hidden');
+          els.cardsGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-5';
+        } else if (mode === 'ac') {
+          els.acCard.classList.remove('hidden');
+          els.dcCard.classList.add('hidden');
+          els.cardsGrid.className = 'grid grid-cols-1 gap-5';
+        } else {
+          els.acCard.classList.add('hidden');
+          els.dcCard.classList.remove('hidden');
+          els.cardsGrid.className = 'grid grid-cols-1 gap-5';
+        }
+      });
+    });
+
+    // Copy LINE Button
+    els.copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(lastSummaryText);
+        els.toastText.textContent = 'คัดลอกสรุปส่ง LINE เรียบร้อยแล้ว';
+      } catch {
+        els.toastText.textContent = 'ไม่สามารถคัดลอกอัตโนมัติได้';
+      }
+      els.toastBox.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        els.toastBox.classList.remove('translate-y-4', 'opacity-0');
+      });
+      setTimeout(() => {
+        els.toastBox.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => els.toastBox.classList.add('hidden'), 300);
+      }, 2500);
+    });
+
+    initCharts();
+    calculate();
   </script>
 </body>
 </html>
