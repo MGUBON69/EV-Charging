@@ -205,7 +205,7 @@
               </div>
               <div class="rounded-xl bg-[#FFF1F2] border border-rose-200 p-2.5">
                 <div class="text-[10px] font-medium text-[#E11D48]">DC สูงสุด</div>
-                <div id="specDC" class="text-xs font-bold text-[#E11D48] tabular-nums mt-0.5">88 kW</div>
+                <div id="specDC" class="text-xs font-bold text-[#E11D48] tabular-nums mt-0.5">82 kW</div>
               </div>
             </div>
           </div>
@@ -303,6 +303,7 @@
                 <datalist id="dcPresets">
                   <option value="50"></option>
                   <option value="60"></option>
+                  <option value="82"></option>                  
                   <option value="88"></option>
                   <option value="120"></option>
                   <option value="140"></option>
@@ -543,8 +544,8 @@
 
   <script>
     const CAR_MODELS = [
-      { id: 'mg-urban-std', name: 'MG URBAN Standard (42.8 kWh)', cap: 42.8, range: 350, maxAC: 6.6, maxDC: 88 },
-      { id: 'mg-urban-max', name: 'MG URBAN Max / Ultra (53.9 kWh)', cap: 53.9, range: 430, maxAC: 6.6, maxDC: 88 },
+      { id: 'mg-urban-std', name: 'MG URBAN Standard (42.8 kWh)', cap: 42.8, range: 435, maxAC: 6.6, maxDC: 82 },
+      { id: 'mg-urban-max', name: 'MG URBAN Max / Ultra (53.9 kWh)', cap: 53.9, range: 530, maxAC: 6.6, maxDC: 88 },
       { id: 'mg4-d', name: 'MG4 Electric D (49 kWh)', cap: 49.0, range: 423, maxAC: 6.6, maxDC: 88 },
       { id: 'mg4-x', name: 'MG4 Electric X (64 kWh)', cap: 64.0, range: 540, maxAC: 11.0, maxDC: 140 },
       { id: 'mg-s5-d', name: 'MG S5 EV D+ / X (50 kWh)', cap: 50.0, range: 416, maxAC: 6.6, maxDC: 88 },
